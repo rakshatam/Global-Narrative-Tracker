@@ -75,6 +75,8 @@ class NLPPipeline:
         opts.intra_op_num_threads = self.settings.ort_threads
         opts.inter_op_num_threads = 1
         opts.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
+        if self.settings.ml_profile == "nano":
+            opts.enable_cpu_mem_arena = False
         return opts
 
     def _ensure_embedder(self) -> tuple[ort.InferenceSession, Tokenizer, set[str]]:
