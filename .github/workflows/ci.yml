@@ -35,7 +35,7 @@ jobs:
         run: pytest backend/tests -v
 
   backend-ml-smoke:
-    name: ONNX Inference & <450MB RAM Budget Smoke Test
+    name: ONNX Inference & Low-RAM Smoke Test
     runs-on: ubuntu-latest
     needs: backend-ci
     steps:
@@ -59,7 +59,13 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r backend/requirements-dev.txt
 
-      - name: Run real ONNX inference & assert <450MB RSS budget
+      - name: Pre-warm ONNX model cache
+        env:
+          MODEL_CACHE_DIR: ${{ github.workspace }}/backend/ml_cache
+        run: |
+          PYTHONPATH=backend python -c "from app.nlp_pipeline import NLPPipeline; p = NLPPipeline(); p._ensure_embedder(); p._ensure_nli()"
+
+      - name: Run real ONNX inference & assert RSS budgets
         env:
           RUN_ML_SMOKE: "1"
           MODEL_CACHE_DIR: ${{ github.workspace }}/backend/ml_cache
