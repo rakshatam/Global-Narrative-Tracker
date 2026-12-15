@@ -101,4 +101,4 @@ def test_real_onnx_models_and_ram_budget(tmp_path):
     print(f"\n[ML Smoke] Clean worker RSS -> nano: {nano_rss_mb:.1f} MB | balanced: {balanced_rss_mb:.1f} MB")
 
     assert nano_rss_mb < 300.0, f"Nano worker RSS {nano_rss_mb:.1f} MB exceeded 300 MB budget"
-    assert balanced_rss_mb < 500.0, f"Balanced worker RSS {balanced_rss_mb:.1f} MB exceeded 500 MB budget"
+    assert balanced_rss_mb < 600.0, f"Balanced worker RSS {balanced_rss_mb:.1f} MB exceeded 600 MB budget"

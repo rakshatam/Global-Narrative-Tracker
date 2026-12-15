@@ -75,7 +75,7 @@ class NLPPipeline:
         opts.intra_op_num_threads = self.settings.ort_threads
         opts.inter_op_num_threads = 1
         opts.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
-        if self.settings.ml_profile == "nano":
+        if self.settings.ml_profile == "nano" or self.settings.ort_threads == 1:
             opts.enable_cpu_mem_arena = False
         return opts
 
